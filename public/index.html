@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOPPO Quotation Link System</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --blue: #155eef;
+      --blue-dark: #0f46b8;
+      --soft-blue: #edf4ff;
+      --shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #112a60, #155eef);
+      color: #fff;
+      padding: 28px 22px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.4px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255,255,255,0.82);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .sidebar {
+      padding: 14px;
+      height: fit-content;
+      position: sticky;
+      top: 16px;
+    }
+
+    .side-title {
+      font-weight: 700;
+      margin: 6px 6px 12px;
+      font-size: 15px;
+    }
+
+    .category-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      padding: 12px 12px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .category-btn:hover {
+      background: #f7f9fc;
+      border-color: var(--line);
+    }
+
+    .category-btn.active {
+      background: var(--soft-blue);
+      border-color: #c8dcff;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .count {
+      min-width: 28px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .category-btn.active .count {
+      background: #dceaff;
+      color: var(--blue);
+    }
+
+    .content {
+      padding: 18px;
+      min-height: 520px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: #8bb8ff;
+      box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.08);
+    }
+
+    .refresh-note {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .quote-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quote-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: #fff;
+    }
+
+    .quote-card:hover {
+      border-color: #bdd4ff;
+      box-shadow: 0 8px 18px rgba(21, 94, 239, 0.08);
+    }
+
+    .quote-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 88px;
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .btn.primary:hover { background: var(--blue-dark); }
+    .btn:hover { border-color: #b7c2d0; }
+
+    .empty {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      padding: 26px;
+      border-radius: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(30px);
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 30px;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 780px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .stats { justify-content: flex-start; }
+
+      main {
+        grid-template-columns: 1fr;
+        margin-top: 14px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .quote-card {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>TOPPO Quotation Link System</h1>
+        <p class="subtitle">Online quotation directory for product categories and customer quotation pages.</p>
+      </div>
+      <div class="stats">
+        <div class="stat" id="categoryStat">Categories: --</div>
+        <div class="stat" id="quoteStat">Quotes: --</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="panel sidebar">
+      <div class="side-title">Product Categories</div>
+      <div id="categoryList"></div>
+    </aside>
+
+    <section class="panel content">
+      <div class="toolbar">
+        <input class="search" id="searchInput" type="search" placeholder="Search quotation name, category, or file name..." />
+        <div class="refresh-note" id="refreshNote">Auto generated by GitHub + Vercel</div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2 id="currentTitle">All Quotations</h2>
+          <div class="hint" id="currentHint">Select a product category or search quotation files.</div>
+        </div>
+      </div>
+
+      <div id="quoteList" class="quote-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    Add new HTML quotation files into <strong>public/quotes/Product-Category/</strong>, then push to GitHub. Vercel will rebuild and this page will update automatically.
+  </footer>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    let appData = null;
+    let selectedCategory = 'All';
+    let searchKeyword = '';
+
+    const categoryListEl = document.getElementById('categoryList');
+    const quoteListEl = document.getElementById('quoteList');
+    const searchInputEl = document.getElementById('searchInput');
+    const currentTitleEl = document.getElementById('currentTitle');
+    const currentHintEl = document.getElementById('currentHint');
+    const categoryStatEl = document.getElementById('categoryStat');
+    const quoteStatEl = document.getElementById('quoteStat');
+    const refreshNoteEl = document.getElementById('refreshNote');
+    const toastEl = document.getElementById('toast');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function getAllQuotes() {
+      return (appData?.categories || []).flatMap(cat => cat.quotes.map(q => ({ ...q, category: cat.name })));
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text || 'Copied';
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 1600);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Quotation link copied');
+      } catch (err) {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast('Quotation link copied');
+      }
+    }
+
+    function absoluteUrl(relativeUrl) {
+      return new URL(relativeUrl, window.location.origin).href;
+    }
+
+    function renderCategories() {
+      const total = appData.totalQuotes || 0;
+      const categoryButtons = [
+        `<button class="category-btn ${selectedCategory === 'All' ? 'active' : ''}" data-category="All"><span>All Quotations</span><span class="count">${total}</span></button>`
+      ];
+
+      for (const category of appData.categories) {
+        categoryButtons.push(`
+          <button class="category-btn ${selectedCategory === category.name ? 'active' : ''}" data-category="${escapeHtml(category.name)}">
+            <span>${escapeHtml(category.name)}</span>
+            <span class="count">${category.count}</span>
+          </button>
+        `);
+      }
+
+      categoryListEl.innerHTML = categoryButtons.join('');
+      categoryListEl.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.dataset.category;
+          render();
+        });
+      });
+    }
+
+    function filterQuotes() {
+      let quotes = getAllQuotes();
+      if (selectedCategory !== 'All') {
+        quotes = quotes.filter(q => q.category === selectedCategory);
+      }
+
+      const keyword = searchKeyword.trim().toLowerCase();
+      if (keyword) {
+        quotes = quotes.filter(q => [q.title, q.category, q.fileName]
+          .join(' ')
+          .toLowerCase()
+          .includes(keyword));
+      }
+      return quotes;
+    }
+
+    function renderQuotes() {
+      const quotes = filterQuotes();
+      const category = appData.categories.find(c => c.name === selectedCategory);
+
+      currentTitleEl.textContent = selectedCategory === 'All' ? 'All Quotations' : selectedCategory;
+      if (selectedCategory === 'All') {
+        currentHintEl.textContent = searchKeyword ? `Search result: ${quotes.length} quotation file(s).` : 'Select a product category or search quotation files.';
+      } else {
+        currentHintEl.textContent = category && category.count > 0
+          ? `${category.count} quotation file(s) in this category.`
+          : `No quotation files yet. Upload HTML files to public/quotes/${selectedCategory}/`;
+      }
+
+      if (quotes.length === 0) {
+        quoteListEl.innerHTML = `
+          <div class="empty">
+            No quotation files found.<br>
+            Please add your HTML quotation files into the matching folder under <strong>public/quotes/</strong>, then push to GitHub.
+          </div>
+        `;
+        return;
+      }
+
+      quoteListEl.innerHTML = quotes.map(q => {
+        const safeUrl = encodeURI(q.url);
+        return `
+          <div class="quote-card">
+            <div>
+              <p class="quote-title">${escapeHtml(q.title)}</p>
+              <div class="meta">
+                <span>Category: ${escapeHtml(q.category)}</span>
+                <span>File: ${escapeHtml(q.fileName)}</span>
+                <span>Updated: ${escapeHtml(q.updatedAt || '-')}</span>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn primary" href="${safeUrl}" target="_blank" rel="noopener">Open</a>
+              <button class="btn" data-copy="${escapeHtml(q.url)}">Copy Link</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      quoteListEl.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(absoluteUrl(btn.dataset.copy)));
+      });
+    }
+
+    function renderStats() {
+      categoryStatEl.textContent = `Categories: ${appData.totalCategories}`;
+      quoteStatEl.textContent = `Quotes: ${appData.totalQuotes}`;
+      if (appData.generatedAt) {
+        const date = new Date(appData.generatedAt);
+        refreshNoteEl.textContent = `Last build: ${date.toLocaleString()}`;
+      }
+    }
+
+    function render() {
+      renderStats();
+      renderCategories();
+      renderQuotes();
+    }
+
+    searchInputEl.addEventListener('input', event => {
+      searchKeyword = event.target.value;
+      renderQuotes();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch('/data/quotes.json?v=' + Date.now());
+        if (!res.ok) throw new Error('Cannot load quotes.json');
+        appData = await res.json();
+        render();
+      } catch (err) {
+        quoteListEl.innerHTML = `
+          <div class="empty">
+            Cannot load quotation data. Please run <strong>npm run build</strong> first, then deploy again.
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

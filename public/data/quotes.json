@@ -1,0 +1,56 @@
+{
+  "company": "Toppo Machinery Co., Ltd.",
+  "generatedAt": "2026-06-30T09:07:52.937Z",
+  "totalCategories": 8,
+  "totalQuotes": 1,
+  "categories": [
+    {
+      "name": "Corrugated",
+      "count": 0,
+      "quotes": []
+    },
+    {
+      "name": "CZ-Purlin",
+      "count": 0,
+      "quotes": []
+    },
+    {
+      "name": "Double",
+      "count": 0,
+      "quotes": []
+    },
+    {
+      "name": "Embossing",
+      "count": 0,
+      "quotes": []
+    },
+    {
+      "name": "Floor-Decking",
+      "count": 0,
+      "quotes": []
+    },
+    {
+      "name": "Glazed",
+      "count": 0,
+      "quotes": []
+    },
+    {
+      "name": "IBR",
+      "count": 1,
+      "quotes": [
+        {
+          "title": "Sample IBR Roofing Sheet Machine Quote",
+          "fileName": "sample-ibr-quote.html",
+          "category": "IBR",
+          "url": "/quotes/IBR/sample-ibr-quote.html",
+          "updatedAt": "2026-06-30"
+        }
+      ]
+    },
+    {
+      "name": "Ridge-Cap",
+      "count": 0,
+      "quotes": []
+    }
+  ]
+}

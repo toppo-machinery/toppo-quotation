@@ -1,0 +1,13 @@
+{
+  "name": "toppo-vercel-quote-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static quotation link directory for Vercel. Auto scans product category folders and HTML quotation files.",
+  "scripts": {
+    "build": "node generate.js",
+    "start": "node generate.js && npx serve public"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
