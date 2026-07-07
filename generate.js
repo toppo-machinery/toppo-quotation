@@ -102,13 +102,15 @@ async function buildData() {
 
     for (const absPath of htmlFiles) {
       const stat = await fsp.stat(absPath);
-      const relativeFromPublic = toPosix(path.relative(publicDir, absPath));
+      const relativeFromQuotes = toPosix(path.relative(quotesDir, absPath));
       const fileName = path.basename(absPath);
       quotes.push({
         title: await readTitle(absPath),
         fileName,
         category,
-        url: '/' + relativeFromPublic,
+        // Clean customer URL, for example: /Corrugated/Glazed1.html
+        // The real file is still stored under /public/quotes/Corrugated/Glazed1.html
+        url: '/' + relativeFromQuotes.split('/').map(encodeURIComponent).join('/'),
         updatedAt: stat.mtime.toISOString().slice(0, 10)
       });
     }

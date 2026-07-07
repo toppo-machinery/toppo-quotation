@@ -1,5 +1,46 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "redirects": [
+    {
+      "source": "/quotes/:category/:path*",
+      "destination": "/:category/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/Corrugated/:path*",
+      "destination": "/quotes/Corrugated/:path*"
+    },
+    {
+      "source": "/CZ-Purlin/:path*",
+      "destination": "/quotes/CZ-Purlin/:path*"
+    },
+    {
+      "source": "/Double/:path*",
+      "destination": "/quotes/Double/:path*"
+    },
+    {
+      "source": "/Embossing/:path*",
+      "destination": "/quotes/Embossing/:path*"
+    },
+    {
+      "source": "/Floor-Decking/:path*",
+      "destination": "/quotes/Floor-Decking/:path*"
+    },
+    {
+      "source": "/Glazed/:path*",
+      "destination": "/quotes/Glazed/:path*"
+    },
+    {
+      "source": "/IBR/:path*",
+      "destination": "/quotes/IBR/:path*"
+    },
+    {
+      "source": "/Ridge-Cap/:path*",
+      "destination": "/quotes/Ridge-Cap/:path*"
+    }
+  ]
 }
